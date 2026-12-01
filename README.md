@@ -33,6 +33,40 @@ python minilangc.py examples/mayor.min --emit build/mayor
 Si hay errores se muestran con su código, línea y columna, y el programa termina con
 código 2 (3 si el error ocurre en ejecución).
 
+## Ejemplos
+
+Programas válidos (compilan y se ejecutan):
+
+| Programa | Salida esperada |
+|---|---|
+| `examples/factorial.min` | 1 2 6 24 120 720 true |
+| `examples/fibonacci.min` | 0 1 1 2 3 5 8 13 21 34 |
+| `examples/mayor.min` | 12 25 true true 100 12 |
+
+Programas con errores (a propósito, para mostrar la detección de errores):
+
+```
+python minilangc.py examples/error_lexico.min
+python minilangc.py examples/error_sintactico.min
+python minilangc.py examples/error_semantico.min
+```
+
+| Programa | Errores que debe reportar |
+|---|---|
+| `error_lexico.min` | L02 cero inicial (`007`), L01 carácter no válido (`@`), L03 comentario sin cerrar |
+| `error_sintactico.min` | 5 errores: falta `;`, falta expresión, falta `(` en el if, falta `)` |
+| `error_semantico.min` | 8 errores: tipos incompatibles, variable no declarada, redeclaración, condición no booleana, argumentos incorrectos, llamada a algo que no es función |
+
+Ejemplo de mensaje:
+
+```
+[E01] error semántico en línea 6, columna 1: variable 'y' no declarada
+Compilación fallida: 8 error(es)
+```
+
+Códigos de error: léxicos L01–L03, sintácticos S01–S03, semánticos E01–E09
+(la lista completa está en `docs/`).
+
 ## Pruebas
 
 ```
