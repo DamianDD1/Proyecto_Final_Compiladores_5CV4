@@ -1,0 +1,58 @@
+Programa
+├── Funcion factorial -> int
+│   ├── Param n : int
+│   └── Bloque
+│       ├── If
+│       │   ├── Binario <= : bool
+│       │   │   ├── Var n : int
+│       │   │   └── Entero 1 : int
+│       │   └── Bloque
+│       │       └── Return
+│       │           └── Entero 1 : int
+│       └── Return
+│           └── Binario * : int
+│               ├── Var n : int
+│               └── Llamada factorial : int
+│                   └── Binario - : int
+│                       ├── Var n : int
+│                       └── Entero 1 : int
+├── Funcion factorial_iter -> int
+│   ├── Param n : int
+│   └── Bloque
+│       ├── Declaracion r : int
+│       │   └── Entero 1 : int
+│       ├── While
+│       │   ├── Binario > : bool
+│       │   │   ├── Var n : int
+│       │   │   └── Entero 1 : int
+│       │   └── Bloque
+│       │       ├── Asignacion r
+│       │       │   └── Binario * : int
+│       │       │       ├── Var r : int
+│       │       │       └── Var n : int
+│       │       └── Asignacion n
+│       │           └── Binario - : int
+│       │               ├── Var n : int
+│       │               └── Entero 1 : int
+│       └── Return
+│           └── Var r : int
+├── Declaracion i : int
+│   └── Entero 1 : int
+├── While
+│   ├── Binario <= : bool
+│   │   ├── Var i : int
+│   │   └── Entero 6 : int
+│   └── Bloque
+│       ├── Print
+│       │   └── Llamada factorial : int
+│       │       └── Var i : int
+│       └── Asignacion i
+│           └── Binario + : int
+│               ├── Var i : int
+│               └── Entero 1 : int
+└── Print
+    └── Binario == : bool
+        ├── Llamada factorial : int
+        │   └── Entero 10 : int
+        └── Llamada factorial_iter : int
+            └── Entero 10 : int

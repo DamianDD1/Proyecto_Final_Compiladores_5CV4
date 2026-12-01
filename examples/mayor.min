@@ -1,0 +1,24 @@
+// Funciones con bool, if/else, operadores lógicos y constantes
+func int mayor(int a, int b) {
+    if (a > b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+func bool en_rango(int x, int min, int max) {
+    return x >= min && x <= max;
+}
+
+int limite = 10 * 2 + 5;      // el optimizador lo calcula: 25
+print(mayor(7, 12));
+print(mayor(limite, 3));
+print(en_rango(15, 1, limite));
+print(!en_rango(30, 1, limite) || false);
+bool activo = true;
+{
+    int limite = 100;          // variable en un bloque interno
+    print(limite);
+}
+print(limite / 2);

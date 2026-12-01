@@ -1,0 +1,83 @@
+    CALL @main 0
+    HALT
+
+; función mayor: 2 parámetro(s), ranuras 0=a, 1=b, 2=t1
+mayor:
+    LOAD 0                ; t1 = a > b
+    LOAD 1
+    GT
+    STORE 2
+    LOAD 2                ; ifFalse t1 goto L1
+    JZ L1
+    LOAD 0                ; return a
+    RET
+    JMP L2                ; goto L2
+L1:
+    LOAD 1                ; return b
+    RET
+L2:
+
+; función en_rango: 3 parámetro(s), ranuras 0=x, 1=min, 2=max, 3=t1, 4=t2, 5=t3
+en_rango:
+    LOAD 0                ; t1 = x >= min
+    LOAD 1
+    GE
+    STORE 3
+    LOAD 0                ; t2 = x <= max
+    LOAD 2
+    LE
+    STORE 4
+    LOAD 3                ; t3 = t1 && t2
+    LOAD 4
+    AND
+    STORE 5
+    LOAD 5                ; return t3
+    RET
+
+; función @main: 0 parámetro(s), ranuras 0=limite, 1=t3, 2=t4, 3=t5, 4=t6, 5=t7, 6=t8, 7=activo, 8=limite.1
+@main:
+    PUSH 25               ; limite = 25
+    STORE 0
+    PUSH 7                ; param 7
+    PUSH 12               ; param 12
+    CALL mayor 2          ; t3 = call mayor, 2
+    STORE 1
+    LOAD 1                ; print t3
+    PRINT
+    PUSH 25               ; param 25
+    PUSH 3                ; param 3
+    CALL mayor 2          ; t4 = call mayor, 2
+    STORE 2
+    LOAD 2                ; print t4
+    PRINT
+    PUSH 15               ; param 15
+    PUSH 1                ; param 1
+    PUSH 25               ; param 25
+    CALL en_rango 3       ; t5 = call en_rango, 3
+    STORE 3
+    LOAD 3                ; print t5
+    PRINTB
+    PUSH 30               ; param 30
+    PUSH 1                ; param 1
+    PUSH 25               ; param 25
+    CALL en_rango 3       ; t6 = call en_rango, 3
+    STORE 4
+    LOAD 4                ; t7 = ! t6
+    NOT
+    STORE 5
+    LOAD 5                ; t8 = t7 || false
+    PUSH 0
+    OR
+    STORE 6
+    LOAD 6                ; print t8
+    PRINTB
+    PUSH 1                ; activo = true
+    STORE 7
+    PUSH 100              ; limite.1 = 100
+    STORE 8
+    PUSH 100              ; print 100
+    PRINT
+    PUSH 12               ; print 12
+    PRINT
+    RETV                  ; return
+

@@ -1,0 +1,46 @@
+func mayor(a, b):
+    t1 = a > b
+    ifFalse t1 goto L1
+    return a
+    goto L2
+L1:
+    return b
+L2:
+endfunc
+
+func en_rango(x, min, max):
+    t1 = x >= min
+    t2 = x <= max
+    t3 = t1 && t2
+    return t3
+endfunc
+
+func @main():
+    limite = 25
+    param 7
+    param 12
+    t3 = call mayor, 2
+    print t3
+    param 25
+    param 3
+    t4 = call mayor, 2
+    print t4
+    param 15
+    param 1
+    param 25
+    t5 = call en_rango, 3
+    print t5
+    param 30
+    param 1
+    param 25
+    t6 = call en_rango, 3
+    t7 = ! t6
+    t8 = t7 || false
+    print t8
+    activo = true
+    limite.1 = 100
+    print 100
+    print 12
+    return
+endfunc
+

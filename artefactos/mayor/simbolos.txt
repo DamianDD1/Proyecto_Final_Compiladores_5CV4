@@ -1,0 +1,11 @@
+Ámbito          Nivel  Nombre      Categoría  Tipo                     Nombre IR Línea
+global          0      mayor       funcion    (int, int) -> int        mayor     2
+global          0      en_rango    funcion    (int, int, int) -> bool  en_rango  10
+func mayor      1      a           parametro  int                      a         2
+func mayor      1      b           parametro  int                      b         2
+func en_rango   1      x           parametro  int                      x         10
+func en_rango   1      min         parametro  int                      min       10
+func en_rango   1      max         parametro  int                      max       10
+programa        1      limite      variable   int                      limite    14
+programa        1      activo      variable   bool                     activo    19
+bloque línea 20 2      limite      variable   int                      limite.1  21

@@ -1,0 +1,6 @@
+int a = 5
+int b = ;
+if a > 3 {
+    print(a);
+}
+print(a;

@@ -1,0 +1,15 @@
+// Primeros 10 términos de Fibonacci y su suma
+func void fibonacci(int cantidad) {
+    int a = 0;
+    int b = 1;
+    int i = 0;
+    while (i < cantidad) {
+        print(a);
+        int siguiente = a + b;
+        a = b;
+        b = siguiente;
+        i = i + 1;
+    }
+}
+
+fibonacci(10);

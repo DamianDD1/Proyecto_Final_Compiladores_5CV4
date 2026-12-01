@@ -1,0 +1,13 @@
+func int doble(int n) {
+    return n * 2;
+}
+
+int x = true;
+y = 3;
+int x = 1;
+if (x) {
+    print(x);
+}
+print(doble(1, 2));
+bool b = doble(true);
+print(z(4));

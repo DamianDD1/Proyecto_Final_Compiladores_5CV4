@@ -1,0 +1,5 @@
+Instrucciones antes: 40
+Instrucciones después: 37
+propagación de constantes: 8
+plegado de constantes: 3
+temporales eliminados: 3

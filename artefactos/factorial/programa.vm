@@ -1,0 +1,94 @@
+    CALL @main 0
+    HALT
+
+; función factorial: 1 parámetro(s), ranuras 0=n, 1=t1, 2=t2, 3=t3, 4=t4
+factorial:
+    LOAD 0                ; t1 = n <= 1
+    PUSH 1
+    LE
+    STORE 1
+    LOAD 1                ; ifFalse t1 goto L1
+    JZ L1
+    PUSH 1                ; return 1
+    RET
+L1:
+    LOAD 0                ; t2 = n - 1
+    PUSH 1
+    SUB
+    STORE 2
+    LOAD 2                ; param t2
+    CALL factorial 1      ; t3 = call factorial, 1
+    STORE 3
+    LOAD 0                ; t4 = n * t3
+    LOAD 3
+    MUL
+    STORE 4
+    LOAD 4                ; return t4
+    RET
+
+; función factorial_iter: 1 parámetro(s), ranuras 0=n, 1=r, 2=t1, 3=t2, 4=t3
+factorial_iter:
+    PUSH 1                ; r = 1
+    STORE 1
+L3:
+    LOAD 0                ; t1 = n > 1
+    PUSH 1
+    GT
+    STORE 2
+    LOAD 2                ; ifFalse t1 goto L4
+    JZ L4
+    LOAD 1                ; t2 = r * n
+    LOAD 0
+    MUL
+    STORE 3
+    LOAD 3                ; r = t2
+    STORE 1
+    LOAD 0                ; t3 = n - 1
+    PUSH 1
+    SUB
+    STORE 4
+    LOAD 4                ; n = t3
+    STORE 0
+    JMP L3                ; goto L3
+L4:
+    LOAD 1                ; return r
+    RET
+
+; función @main: 0 parámetro(s), ranuras 0=i, 1=t1, 2=t2, 3=t3, 4=t4, 5=t5, 6=t6
+@main:
+    PUSH 1                ; i = 1
+    STORE 0
+L5:
+    LOAD 0                ; t1 = i <= 6
+    PUSH 6
+    LE
+    STORE 1
+    LOAD 1                ; ifFalse t1 goto L6
+    JZ L6
+    LOAD 0                ; param i
+    CALL factorial 1      ; t2 = call factorial, 1
+    STORE 2
+    LOAD 2                ; print t2
+    PRINT
+    LOAD 0                ; t3 = i + 1
+    PUSH 1
+    ADD
+    STORE 3
+    LOAD 3                ; i = t3
+    STORE 0
+    JMP L5                ; goto L5
+L6:
+    PUSH 10               ; param 10
+    CALL factorial 1      ; t4 = call factorial, 1
+    STORE 4
+    PUSH 10               ; param 10
+    CALL factorial_iter 1 ; t5 = call factorial_iter, 1
+    STORE 5
+    LOAD 4                ; t6 = t4 == t5
+    LOAD 5
+    EQ
+    STORE 6
+    LOAD 6                ; print t6
+    PRINTB
+    RETV                  ; return
+

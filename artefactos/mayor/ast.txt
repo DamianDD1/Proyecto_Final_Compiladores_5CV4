@@ -1,0 +1,66 @@
+Programa
+├── Funcion mayor -> int
+│   ├── Param a : int
+│   ├── Param b : int
+│   └── Bloque
+│       └── If
+│           ├── Binario > : bool
+│           │   ├── Var a : int
+│           │   └── Var b : int
+│           ├── Bloque
+│           │   └── Return
+│           │       └── Var a : int
+│           └── Bloque
+│               └── Return
+│                   └── Var b : int
+├── Funcion en_rango -> bool
+│   ├── Param x : int
+│   ├── Param min : int
+│   ├── Param max : int
+│   └── Bloque
+│       └── Return
+│           └── Binario && : bool
+│               ├── Binario >= : bool
+│               │   ├── Var x : int
+│               │   └── Var min : int
+│               └── Binario <= : bool
+│                   ├── Var x : int
+│                   └── Var max : int
+├── Declaracion limite : int
+│   └── Binario + : int
+│       ├── Binario * : int
+│       │   ├── Entero 10 : int
+│       │   └── Entero 2 : int
+│       └── Entero 5 : int
+├── Print
+│   └── Llamada mayor : int
+│       ├── Entero 7 : int
+│       └── Entero 12 : int
+├── Print
+│   └── Llamada mayor : int
+│       ├── Var limite : int
+│       └── Entero 3 : int
+├── Print
+│   └── Llamada en_rango : bool
+│       ├── Entero 15 : int
+│       ├── Entero 1 : int
+│       └── Var limite : int
+├── Print
+│   └── Binario || : bool
+│       ├── Unario ! : bool
+│       │   └── Llamada en_rango : bool
+│       │       ├── Entero 30 : int
+│       │       ├── Entero 1 : int
+│       │       └── Var limite : int
+│       └── Booleano false : bool
+├── Declaracion activo : bool
+│   └── Booleano true : bool
+├── Bloque
+│   ├── Declaracion limite : int
+│   │   └── Entero 100 : int
+│   └── Print
+│       └── Var limite : int
+└── Print
+    └── Binario / : int
+        ├── Var limite : int
+        └── Entero 2 : int

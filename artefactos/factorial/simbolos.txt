@@ -1,0 +1,7 @@
+Ámbito          Nivel  Nombre      Categoría  Tipo                     Nombre IR Línea
+global          0      factorial   funcion    (int) -> int             factorial 2
+global          0      factorial_iterfuncion    (int) -> int             factorial_iter9
+func factorial  1      n           parametro  int                      n         2
+func factorial_iter1      n           parametro  int                      n         9
+func factorial_iter1      r           variable   int                      r         10
+programa        1      i           variable   int                      i         18
